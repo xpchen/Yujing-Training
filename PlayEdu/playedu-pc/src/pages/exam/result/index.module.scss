@@ -1,0 +1,79 @@
+.content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 0;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 32px;
+  .title {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.88);
+    margin: 0 0 16px 0;
+  }
+  .score-box {
+    font-size: 18px;
+    .score {
+      font-weight: 600;
+      color: #ff4d4f;
+    }
+    .total {
+      color: rgba(0, 0, 0, 0.65);
+    }
+    .passed {
+      color: #52c41a;
+      margin-left: 8px;
+    }
+    .failed {
+      color: #ff4d4f;
+      margin-left: 8px;
+    }
+  }
+  .meta {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.45);
+    margin-top: 8px;
+  }
+}
+
+.card {
+  margin-bottom: 24px;
+}
+
+.qu-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  .qu-index {
+    flex-shrink: 0;
+    margin-right: 8px;
+    color: rgba(0, 0, 0, 0.45);
+  }
+  .qu-content {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.88);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .qu-right {
+    flex-shrink: 0;
+    color: #52c41a;
+    margin-left: 8px;
+  }
+  .qu-wrong {
+    flex-shrink: 0;
+    color: #ff4d4f;
+    margin-left: 8px;
+  }
+}
+
+.actions {
+  padding-top: 24px;
+}

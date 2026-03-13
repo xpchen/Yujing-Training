@@ -1,0 +1,45 @@
+.content {
+  width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 50px 0;
+}
+
+.card {
+  border: 2px solid #f6f6f6;
+  border-radius: 12px;
+  transition: all 0.3s;
+  &:hover {
+    border-color: #f6f6f6;
+    box-shadow: 0 4px 16px 8px rgba(0, 0, 0, 0.04);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    .title {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.88);
+    }
+    .meta {
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.45);
+    }
+  }
+  .time {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    margin-bottom: 8px;
+  }
+  .desc {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .actions {
+    padding-top: 8px;
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="xyz.playedu.exam.mapper.ExamMapper">
+
+    <resultMap id="ExamRespResultMap" type="xyz.playedu.exam.dto.ExamRespDTO">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="open" property="open"/>
+        <result column="password" property="password"/>
+        <result column="state" property="state"/>
+        <result column="rule_id" property="ruleId"/>
+        <result column="time_limit" property="timeLimit"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="subj_score" property="subjScore"/>
+        <result column="obj_score" property="objScore"/>
+        <result column="total_score" property="totalScore"/>
+        <result column="total_time" property="totalTime"/>
+        <result column="qualify_score" property="qualifyScore"/>
+        <result column="examUser" property="examUser"/>
+        <result column="unreadPaper" property="unreadPaper"/>
+    </resultMap>
+
+    <sql id="exam_where">
+        <where>
+            <if test="filter != null">
+                <if test="filter.title != null and filter.title != ''">
+                    AND a.title LIKE CONCAT('%', #{filter.title}, '%')
+                </if>
+                <if test="filter.state != null">
+                    AND a.state = #{filter.state}
+                </if>
+            </if>
+        </where>
+    </sql>
+
+    <select id="paging" resultMap="ExamRespResultMap">
+        SELECT a.*,
+               (SELECT COUNT(DISTINCT user_id) FROM el_paper WHERE exam_id = a.id) AS examUser,
+               (SELECT COUNT(0) FROM el_paper WHERE exam_id = a.id AND state = 1) AS unreadPaper
+        FROM el_exam a
+        <include refid="exam_where"/>
+        ORDER BY a.create_time DESC
+        <if test="filter != null and filter.pageStart != null and filter.pageSize != null">
+            LIMIT #{filter.pageStart}, #{filter.pageSize}
+        </if>
+    </select>
+
+    <select id="pagingCount" resultType="java.lang.Long">
+        SELECT COUNT(0) FROM el_exam a
+        <include refid="exam_where"/>
+    </select>
+
+    <!-- 学员端：可参加考试列表 state=1 开启, open=true, 限时则当前时间在 start_time~end_time 之间 -->
+    <select id="listAvailable" resultMap="ExamRespResultMap">
+        SELECT a.id, a.title, a.content, a.open, a.password, a.state, a.rule_id, a.time_limit,
+               a.start_time, a.end_time, a.create_time, a.update_time,
+               a.subj_score, a.obj_score, a.total_score, a.total_time, a.qualify_score
+        FROM el_exam a
+        WHERE a.state = 1 AND a.open = 1
+          AND (a.time_limit = 0 OR (a.time_limit = 1 AND NOW() BETWEEN a.start_time AND a.end_time))
+        ORDER BY a.start_time DESC, a.create_time DESC
+    </select>
+</mapper>

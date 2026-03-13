@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>xyz.playedu</groupId>
+        <artifactId>playedu</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>playedu-exam</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+    <name>playedu-exam</name>
+    <description>PlayEdu 考试模块（题库、试卷、考试、答卷）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>xyz.playedu</groupId>
+            <artifactId>playedu-common</artifactId>
+            <version>1.0</version>
+        </dependency>
+    </dependencies>
+</project>
